@@ -1,0 +1,136 @@
+views:
+  - title: Pluggit AC200
+    path: pluggit-ac200
+    icon: mdi:air-filter
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Luftstrom & Temperaturen
+            heading_style: title
+          - type: picture-elements
+            image: /local/pluggit_schema.png
+            elements:
+              - type: state-badge
+                entity: sensor.pluggit_ac200_aussentemperatur
+                title: Außenluft
+                style:
+                  top: 25%
+                  left: 15%
+              - type: state-badge
+                entity: sensor.pluggit_ac200_zulufttemperatur
+                title: Zuluft
+                style:
+                  top: 25%
+                  left: 85%
+              - type: state-badge
+                entity: sensor.pluggit_ac200_ablufttemperatur
+                title: Abluft
+                style:
+                  top: 75%
+                  left: 85%
+              - type: state-badge
+                entity: sensor.pluggit_ac200_innentemperatur
+                title: Innen
+                style:
+                  top: 75%
+                  left: 15%
+              - type: state-label
+                entity: sensor.pluggit_ac200_aktueller_luftvolumenstrom_gesamt
+                prefix: 'Volumenstrom: '
+                style:
+                  top: 12%
+                  left: 50%
+                  font-weight: bold
+                  background-color: rgba(0, 0, 0, 0.6)
+                  color: white
+                  border-radius: 8px
+                  padding: 4px 10px
+              - type: state-label
+                entity: sensor.pluggit_ac200_bypass_klappenstellung
+                prefix: 'Bypass: '
+                style:
+                  top: 88%
+                  left: 50%
+                  font-weight: bold
+                  background-color: rgba(0, 0, 0, 0.6)
+                  color: white
+                  border-radius: 8px
+                  padding: 4px 10px
+          - type: history-graph
+            title: Temperaturverlauf (12h)
+            hours_to_show: 12
+            entities:
+              - sensor.pluggit_ac200_innentemperatur
+              - sensor.pluggit_ac200_zulufttemperatur
+              - sensor.pluggit_ac200_ablufttemperatur
+              - sensor.pluggit_ac200_aussentemperatur
+      - type: grid
+        cards:
+          - type: heading
+            heading: Steuerung & Betrieb
+            heading_style: title
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: select.hwr_pluggit_ac200_luefterstufe_vorgabe
+              - entity: sensor.pluggit_ac200_aktueller_luftvolumenstrom_gesamt
+              - entity: binary_sensor.pluggit_ac200_frostschutzmodus_aktiv
+              - type: divider
+              - entity: sensor.pluggit_ac200_bypass_klappenstellung
+              - entity: switch.pluggit_ac200_bypass_automatikregelung
+              - entity: switch.pluggit_ac200_bypass_manueller_modus
+              - entity: number.pluggit_ac200_bypass_manueller_timer_laufzeit
+          - type: heading
+            heading: Sollwerte & Grenzwerte
+            heading_style: title
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: number.pluggit_ac200_sollwert_reduzierte_lueftung
+              - entity: number.pluggit_ac200_sollwert_intensivlueftung_boost_30_min
+              - entity: number.pluggit_ac200_sollwert_freie_kuehlung_luftstrom
+              - entity: number.pluggit_ac200_einstellung_luftvolumenstrom_unsymmetrie
+              - type: divider
+              - entity: number.pluggit_ac200_bypass_automatik_temperatur_text_min
+              - entity: number.pluggit_ac200_bypass_automatik_temperatur_tint_min
+      - type: grid
+        cards:
+          - type: heading
+            heading: Ventilatoren & Filter
+            heading_style: title
+          - type: horizontal-stack
+            cards:
+              - type: gauge
+                entity: sensor.pluggit_ac200_drehzahl_zuluftmotor
+                name: Zuluftmotor
+                min: 0
+                max: 3500
+                needle: true
+              - type: gauge
+                entity: sensor.pluggit_ac200_drehzahl_abluftmotor
+                name: Abluftmotor
+                min: 0
+                max: 3500
+                needle: true
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: binary_sensor.pluggit_ac200_filteralarm_status
+              - entity: number.pluggit_ac200_filter_alarm_einstellungen
+              - entity: switch.hwr_pluggit_ac200_filteralarm_zurucksetzen
+          - type: heading
+            heading: Systemdiagnose
+            heading_style: title
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - binary_sensor.pluggit_ac200_status_zuluftventilator
+              - binary_sensor.pluggit_ac200_status_abluftventilator
+              - binary_sensor.pluggit_ac200_status_bypass
+              - binary_sensor.pluggit_ac200_status_sensor_innentemperatur
+              - binary_sensor.pluggit_ac200_status_sensor_aussentemperatur
+              - binary_sensor.pluggit_ac200_status_sensor_ablufttemperatur
+              - binary_sensor.pluggit_ac200_status_sensor_fortlufttemperatur

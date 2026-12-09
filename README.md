@@ -14,5 +14,7 @@ Requirement:
 - `sudo pip3 install -U minimalmodbus pymodbus paho-mqtt`
 - start the script or create a service (see pluggit.service)
 
-Parameter list are in the config file. 
+Parameter list are in the python file. 
 Many unused option are comment out.
+
+A Home Assistant Dashboard is added in HA-Dashboard.yml.
